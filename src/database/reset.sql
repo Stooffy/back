@@ -1,0 +1,9 @@
+SET FOREIGN_KEY_CHECKS = 0;
+
+DROP TABLE IF EXISTS product_images;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS contact_requests;
+DROP TABLE IF EXISTS order_checkout;
+DROP TABLE IF EXISTS categories;
+
+SET FOREIGN_KEY_CHECKS = 1;
