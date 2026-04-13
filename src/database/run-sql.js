@@ -3,6 +3,7 @@ import path from 'path';
 import process from 'process';
 import mysql from 'mysql2/promise';
 import dotenv from 'dotenv';
+import { dbConfig } from '../config/db.js';
 
 dotenv.config();
 
@@ -32,11 +33,7 @@ const statements = sqlRaw
   .filter((s) => s.length > 0 && !s.startsWith('--'));
 
 const connection = await mysql.createConnection({
-  host: process.env.DB_HOST,
-  port: Number.parseInt(process.env.DB_PORT || '3306', 10),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
+  ...dbConfig,
   multipleStatements: false
 });
 

@@ -1,5 +1,6 @@
 import mysql from 'mysql2/promise';
 import dotenv from 'dotenv';
+import { dbConfig } from '../config/db.js';
 
 dotenv.config();
 
@@ -9,13 +10,8 @@ if (!dbName) {
   process.exit(1);
 }
 
-const connection = await mysql.createConnection({
-  host: process.env.DB_HOST,
-  port: Number.parseInt(process.env.DB_PORT || '3306', 10),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD
-  // без database — подключаемся «в никуда», чтобы создать БД
-});
+const { database: _unusedDb, ...connectionOptions } = dbConfig;
+const connection = await mysql.createConnection(connectionOptions);
 
 try {
   await connection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
